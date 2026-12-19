@@ -103,7 +103,7 @@ body {
   display: block;
   box-sizing: border-box;
   width: min(92%, 440px);
-  margin: 20px auto 0;
+  margin: 0px auto 0;
   padding: 14px;
   border-radius: 12px;
   font-weight: 600;
@@ -113,7 +113,7 @@ body {
   background: linear-gradient(90deg, #4df3ff, #b69cff);
 }
 
-.reply:, .reply:focus-visible {
+.reply:hover, .reply:focus-visible {
   box-shadow: 0 0 20px #4df3ff;
 }
 

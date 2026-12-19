@@ -35,7 +35,7 @@ export default function App(){
     setNote(data[0])
   }
   if (note) {
-    return (
+    return (<>
       <main className="card">
         {note.photo_url && (
           <img className="photo" src={supabase.storage.from('Photos').getPublicUrl(note.photo_url.trim()).data.publicUrl} alt={note.name} />
@@ -44,6 +44,11 @@ export default function App(){
         <p className="message">{note.message}</p>
         <p className="signature">With Love, Hot Mocha</p>
       </main>
+
+      <a  className="reply" href={`https://wa.me/09155077921?text=${encodeURIComponent(
+        `Hi, It's ${note.name}. I just opened my note,__`
+      )}`} target="_blank" rel="noreferrer">FeedBack...</a>
+      </>
     )
   }
 

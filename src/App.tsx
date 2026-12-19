@@ -2,7 +2,7 @@ import { useState, type SubmitEvent } from "react";
 import { supabase } from "./supabaseClient";
 import './App.css'
 
-type Note = { name: string; message: string; }
+type Note = { name: string; message: string; photo_url?: string | null }
 
 export default function App(){
   const [name, SetName] = useState('')
@@ -30,6 +30,9 @@ export default function App(){
   if (note) {
     return (
       <main className="card">
+        {note.photo_url && (
+          <img className="photo" src={supabase.storage.from('Photos').getPublicUrl(note.photo_url.trim()).data.publicUrl} alt={note.name} />
+        )}
         <h1>Dear {note.name},</h1>
         <p className="message">{note.message}</p>
       </main>

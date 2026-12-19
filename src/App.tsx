@@ -1,5 +1,6 @@
-import { useState, type SubmitEvent } from "react";
+import { useState, useEffect , type SubmitEvent } from "react";
 import { supabase } from "./supabaseClient";
+import confetti from "canvas-confetti";
 import './App.css'
 
 type Note = { name: string; message: string; photo_url?: string | null }
@@ -10,6 +11,12 @@ export default function App(){
   const [note, setNote] = useState<Note | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if(note) {
+      confetti({ particleCount: 140, spread: 80, origin: {y: 0.6 } })
+    }
+  }, [note])
 
   async function handleSubmit(e:SubmitEvent) {
     e.preventDefault()
@@ -35,6 +42,7 @@ export default function App(){
         )}
         <h1>Dear {note.name},</h1>
         <p className="message">{note.message}</p>
+        <p className="signature">With Love, Hot Mocha</p>
       </main>
     )
   }
